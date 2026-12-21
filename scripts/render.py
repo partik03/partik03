@@ -1,9 +1,10 @@
-"""Redraws the contribution waveform, the skill tracks and the merged PR counts.
+"""Redraws the contribution waveform, the skill tracks, the merged PR counts and the recent PRs.
 
 Standard library only. Needs GITHUB_TOKEN in the environment.
 Run it from anywhere: python3 scripts/render.py
 """
 import datetime as dt
+import html
 import json
 import math
 import os
@@ -31,6 +32,8 @@ UPSTREAM = [
     ("KubeArmor", ["kubearmor/kubearmor-client"],
      "Fixed a panic in the CLI's probe command"),
 ]
+
+RECENT = 10  # most recent PRs listed one by one
 
 # Skill tracks: skill, then clips of (label, kind, first day, last day or None if ongoing).
 JPMC = ("JPMorgan", "job", "2025-08-01", None)
@@ -262,15 +265,41 @@ def upstream_table(counts):
     return "\n".join(rows)
 
 
+def recent_prs():
+    """Open and merged PRs from the past year in other people's public repos, newest first."""
+    since = dt.date.today() - dt.timedelta(days=365)
+    # is:public matters: a personal token would also return private repos.
+    query = urllib.parse.quote_plus(f"is:pr is:public author:{USER} -user:{USER} created:>={since}")
+    items = api(f"/search/issues?q={query}&sort=created&order=desc&per_page=100")["items"]
+    return [i for i in items if i["state"] == "open" or i["pull_request"].get("merged_at")][:RECENT]
+
+
+def recent_table(prs):
+    rows = ["| Project | Pull request | Status |", "| :-- | :-- | :-- |"]
+    for pr in prs:
+        repo = pr["repository_url"].split("/repos/")[1]
+        title = re.sub(r"^\w+(\([^)]*\))?!?: ", "", pr["title"])
+        # Maintainers can edit titles, so nothing in one may turn into markup here.
+        title = re.sub(r"([\\`*_\[\]|~])", r"\\\1", html.escape(title[:1].upper() + title[1:], quote=False))
+        status = "Merged" if pr["pull_request"].get("merged_at") else "Open"
+        rows.append(f"| [{repo.split('/')[1]}](https://github.com/{repo}) | [{title}]({pr['html_url']}) | {status} |")
+    return "\n".join(rows)
+
+
+def fill(page, name, table):
+    page, found = re.subn(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)",
+                          lambda m: m[1] + "\n" + table + "\n\n" + m[2], page, flags=re.S)
+    if found != 1:
+        raise SystemExit(f"README.md must contain one {name}:start / {name}:end pair")
+    return page
+
+
 def main():
     # Fetch everything first, so a failed request leaves the current page untouched.
-    weeks, counts = weekly_contributions(), merged_counts()
+    weeks, counts, prs = weekly_contributions(), merged_counts(), recent_prs()
     readme = ROOT / "README.md"
-    page, found = re.subn(r"(<!-- upstream:start -->\n).*?(<!-- upstream:end -->)",
-                          lambda m: m[1] + "\n" + upstream_table(counts) + "\n\n" + m[2],
-                          readme.read_text(), flags=re.S)
-    if found != 1:
-        raise SystemExit("README.md must contain one upstream:start / upstream:end pair")
+    page = fill(readme.read_text(), "upstream", upstream_table(counts))
+    page = fill(page, "recent", recent_table(prs))
     (ROOT / "assets").mkdir(exist_ok=True)
     for theme in THEMES:
         for narrow in (False, True):
