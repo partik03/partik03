@@ -2,12 +2,27 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/wave-dark-narrow.svg">
   <source media="(max-width: 600px)" srcset="./assets/wave-light-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/wave-dark.svg">
-  <img src="./assets/wave-light.svg" width="840" alt="Partik Singh. I work on AI agents, developer tools and multi-cloud libraries. Below, my GitHub contributions since 2022 drawn as a waveform.">
+  <img src="./assets/wave-light.svg" width="840" alt="Partik Singh. Software engineer at JPMorgan Chase, building AI agents. Below, my GitHub contributions since 2022 drawn as a waveform.">
 </picture>
 
-I studied at IIT (BHU) Varanasi, did Google Summer of Code (GSoC) twice, and interned in engineering at JPMorgan Chase. I'm currently learning Rust, [Pipecat](https://github.com/pipecat-ai/pipecat) and [LiveKit](https://github.com/livekit/livekit). The best place to reach me is [LinkedIn](https://www.linkedin.com/in/partik-singh-945a87227/).
+At work I build multi-agent systems that turn plain-English questions into database queries, plus the AWS and Terraform setup behind data pipelines. Before that I co-founded Textr AI, an SEO tool that merged to form [Grocliq](https://grocliq.com/), and studied computer science at IIT (BHU) Varanasi.
 
-## Open source pull requests
+I'm currently learning [Pipecat](https://github.com/pipecat-ai/pipecat) and [LiveKit](https://github.com/livekit/livekit). The best place to reach me is [LinkedIn](https://www.linkedin.com/in/partik-singh-945a87227/).
+
+## Where I've used what
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/tracks-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="./assets/tracks-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tracks-dark.svg">
+  <img src="./assets/tracks-light.svg" width="840" alt="A timeline from 2022 to today with one track per skill: AI agents and LLMs, Python, cloud and infrastructure, Rust, JavaScript and TypeScript, Go, and Web3. Each clip on a track is a job, open source project or hackathon where I used that skill.">
+</picture>
+
+**Also used:** Java and Spring Boot, C++, SQL, GraphQL, Next.js, FastAPI, Google ADK, MCP, Docker, GCP
+
+## Open source
+
+I've done three mentorships: Google Summer of Code (GSoC) in 2023 and 2024, and LFX with WasmEdge in 2025. For LFX I worked on [RustCoder](https://github.com/cardea-mcp/RustCoder), extending Claude Code to port Python and C++ projects to Rust, compile the result and fix its own errors.
 
 <!-- upstream:start -->
 
@@ -24,14 +39,14 @@ I studied at IIT (BHU) Varanasi, did Google Summer of Code (GSoC) twice, and int
 
 ## Things I've built
 
-- **[flowtest](https://github.com/partik03/flowtest)**: a command-line tool for testing APIs, with the tests written in YAML. TypeScript.
-- **[gromo-realtime](https://github.com/partik03/gromo-realtime)**: an experiment in coaching sales agents during live Hindi phone calls, using Pipecat and Exotel. Python.
+- **[flowtest](https://github.com/partik03/flowtest)**: a command-line tool for testing APIs, with the tests written in YAML.
+- **[gromo-realtime](https://github.com/partik03/gromo-realtime)**: an experiment in coaching sales agents during live Hindi phone calls, using Pipecat and Exotel.
 - **[onco-assist](https://github.com/partik03/onco-assist)**: an n8n workflow that sorts hospital emails into reports, bills and prescriptions, and tracks medicine prices.
-- **[aieth](https://github.com/partik03/aieth)**: a 20-hour hackathon project for buying crypto over UPI, with escrow and a chat agent. Python and Solidity.
+- **[aieth](https://github.com/partik03/aieth)**: a 20-hour hackathon project for buying crypto over UPI, with escrow and a chat agent.
 - **[openlayer-rust](https://github.com/partik03/openlayer-rust)**: a Rust client for the Openlayer API.
 
-## What I work with
+## Awards and talks
 
-**Languages:** TypeScript, Python, Rust, Go, Solidity<br>
-**Backend and cloud:** Node.js, FastAPI, MongoDB, MySQL, AWS, GCP, Docker, Terraform<br>
-**Frontend:** React
+- Won [FinArva AI 2025](https://gromo.in/finarva-ai), GroMo's hackathon, from more than 2,200 submitted ideas.
+- Won silver at the Inter IIT Tech Meet 2023 with [SnapX](https://github.com/ankur12-1610/snapx), our team's MetaMask add-on for notifications and biometric account recovery. I then presented it to more than 1,200 developers on a [MetaMask community call](https://www.youtube.com/watch?v=vg9KwJOebs0&t=2551s).
+- Picked for GSoC twice: one of 967 from 43,765 applicants in 2023, and one of 1,220 from 43,984 in 2024.

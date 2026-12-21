@@ -1,4 +1,4 @@
-"""Redraws the contribution waveform and the merged PR counts in README.md.
+"""Redraws the contribution waveform, the skill tracks and the merged PR counts.
 
 Standard library only. Needs GITHUB_TOKEN in the environment.
 Run it from anywhere: python3 scripts/render.py
@@ -14,7 +14,7 @@ import urllib.request
 
 USER = "partik03"
 NAME = "Partik Singh"
-TAGLINE = ["I work on AI agents, developer tools", "and multi-cloud libraries."]
+TAGLINE = ["Software engineer at JPMorgan Chase,", "building AI agents."]
 
 # Open source work shown in the README: label, repos, what I did there.
 UPSTREAM = [
@@ -32,9 +32,36 @@ UPSTREAM = [
      "Fixed a panic in the CLI's probe command"),
 ]
 
+# Skill tracks: skill, then clips of (label, kind, first day, last day or None if ongoing).
+JPMC = ("JPMorgan", "job", "2025-08-01", None)
+INTERNSHIP = ("JPMorgan intern", "job", "2024-05-01", "2024-07-31")
+TEXTR = ("Textr AI", "job", "2023-11-01", "2025-01-31")
+NODECLOUD = ("NodeCloud", "oss", "2023-05-01", "2023-08-31")
+RUSTCLOUD = ("RustCloud", "oss", "2024-05-01", "2024-08-31")
+RUSTCODER = ("RustCoder", "oss", "2025-09-01", "2025-11-30")
+AIETH = ("aieth", "own", "2025-07-12", "2025-09-27")
+TRACKS = [
+    ("AI agents, LLMs", [TEXTR, JPMC, ("gromo-realtime", "own", "2025-05-30", "2025-05-31"),
+                         RUSTCODER, ("onco-assist", "own", "2025-09-01", "2025-09-15")]),
+    ("Python", [TEXTR, JPMC, INTERNSHIP, AIETH]),
+    ("Cloud, infra", [NODECLOUD, RUSTCLOUD, JPMC, INTERNSHIP]),
+    ("Rust", [("Novu", "oss", "2023-10-19", "2023-10-19"), RUSTCLOUD,
+              ("openlayer-rust", "own", "2024-11-02", "2024-11-02"), RUSTCODER]),
+    ("JavaScript, TS", [("Meshery", "oss", "2022-12-07", "2023-02-20"), NODECLOUD, TEXTR,
+                        ("Lingo.dev", "oss", "2024-11-02", "2025-06-07"),
+                        ("flowtest", "own", "2025-06-18", "2025-06-23")]),
+    ("Go", [("Novu", "oss", "2023-10-09", "2023-10-09"), TEXTR,
+            ("KubeArmor", "oss", "2024-03-15", "2024-03-15")]),
+    ("Web3", [("Solidity apps", "own", "2022-09-26", "2023-01-01"),
+              ("SnapX", "own", "2023-02-01", "2023-04-11"), AIETH]),
+]
+KINDS = [("job", "Jobs"), ("oss", "Open source"), ("own", "Projects and hackathons")]
+
 THEMES = {
-    "light": {"ink": "#1f2328", "muted": "#59636e", "idle": "#d1d9e0", "live": "#d1431f"},
-    "dark": {"ink": "#f0f6fc", "muted": "#9198a1", "idle": "#3d444d", "live": "#ff7a59"},
+    "light": {"ink": "#1f2328", "muted": "#59636e", "idle": "#d1d9e0", "live": "#d1431f",
+              "job": "#d1431f", "oss": "#2a78d6", "own": "#1a7f5a", "on": "#ffffff", "page": "#ffffff"},
+    "dark": {"ink": "#f0f6fc", "muted": "#9198a1", "idle": "#3d444d", "live": "#e8623f",
+             "job": "#e8623f", "oss": "#3987e5", "own": "#199e70", "on": "#0d1117", "page": "#0d1117"},
 }
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -134,6 +161,96 @@ rect{{fill:{c["live"]};transform-box:fill-box;transform-origin:center;animation:
 """
 
 
+def pack(clips, x_of, right, char):
+    """Put clips on as few rows as possible, with each label inside, right or left of its clip."""
+    rows, placed = [], []
+    for label, kind, first, last in sorted(clips, key=lambda k: k[2]):
+        x0 = x_of(dt.date.fromisoformat(first))
+        x1 = max(x0 + 7, x_of(dt.date.fromisoformat(last)) if last else right)
+        text = len(label) * char
+        if x1 - x0 > text + 14:
+            options = [("in", x0, x1)]
+        else:
+            options = [("right", x0, x1 + 5 + text), ("left", x0 - 5 - text, x1)]
+            options = [o for o in options if o[1] >= x_of(None) and o[2] <= right]
+        row = 0
+        while True:
+            if row == len(rows):
+                rows.append([])
+            fit = next((o for o in options if all(o[2] + 8 <= a or o[1] >= b + 8 for a, b in rows[row])), None)
+            if fit:
+                rows[row].append(fit[1:])
+                placed.append((label, kind, x0, x1, row, fit[0], last is None))
+                break
+            row += 1
+    return len(rows), placed
+
+
+def draw_tracks(weeks, theme, narrow):
+    c = THEMES[theme]
+    width, left, size = (400, 0, 13) if narrow else (840, 132, 13)
+    start, end = weeks[0][0], weeks[-1][0] + dt.timedelta(days=7)
+    row_h, bar_h, char = 22, 16, size * .54
+
+    def x_of(day):
+        return left if day is None else left + (width - left) * min(1, (day - start).days / (end - start).days)
+
+    out, x, y = [], 0, 14
+    for kind, name in KINDS:
+        out.append(f'<rect x="{x}" y="{y - 10}" width="12" height="12" rx="3" fill="{c[kind]}"/>'
+                   f'<text x="{x + 18}" y="{y}" class="s">{name}</text>')
+        x += 18 + len(name) * char + 20
+    y += 18
+    top = y
+    for skill, clips in TRACKS:
+        rows, placed = pack(clips, x_of, width, char)
+        out.append(f'<path d="M0 {y}H{width}" stroke="{c["idle"]}" stroke-opacity=".6"/>')
+        if narrow:
+            out.append(f'<text y="{y + 20}" class="k">{skill}</text>')
+            y += 24
+        else:
+            out.append(f'<text y="{y + 8 + bar_h - 3}" class="k">{skill}</text>')
+        for label, kind, x0, x1, row, side, ongoing in placed:
+            cy, r = y + 8 + row * row_h, 4
+            shape = (f"M{x1:.1f} {cy}H{x0 + r:.1f}a{r} {r} 0 0 0 -{r} {r}v{bar_h - 2 * r}a{r} {r} 0 0 0 {r} {r}H{x1:.1f}z"
+                     if ongoing else None)
+            delay = f'style="animation-delay:{5 * (x0 - left) / (width - left):.2f}s"'
+            bar = (f'<path d="{shape}" fill="{c[kind]}"/>' if shape else
+                   f'<rect x="{x0:.1f}" y="{cy}" width="{x1 - x0:.1f}" height="{bar_h}" rx="{min(r, (x1 - x0) / 2):.1f}" '
+                   f'fill="{c[kind]}"/>')
+            tx, anchor, cls = {"in": (x0 + 7, "start", "i"), "right": (x1 + 5, "start", "s"),
+                               "left": (x0 - 5, "end", "s")}[side]
+            out.append(f'<g class="c" {delay}>{bar}<text x="{tx:.1f}" y="{cy + 12.5}" text-anchor="{anchor}" '
+                       f'class="{cls}">{label}</text></g>')
+        y += 16 + rows * row_h - (row_h - bar_h)
+    grid = []
+    for year in range(start.year, end.year + 1):
+        gx = x_of(max(start, dt.date(year, 1, 1)))
+        if year > start.year:
+            grid.append(f'<path d="M{gx:.1f} {top}V{y}" stroke="{c["idle"]}" stroke-opacity=".6"/>')
+        out.append(f'<text x="{gx:.1f}" y="{y + 18}" class="s">{year}</text>')
+    head = f'<path class="p" d="M{width - 1} {top}V{y}" stroke="{c["ink"]}" stroke-width="1.5"/>'
+    names = ", ".join(skill for skill, _ in TRACKS)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {y + 26}" width="{width}" height="{y + 26}" role="img">
+<title>Skill tracks ({names}), with a clip for each job or project where I used the skill.</title>
+<style>
+text{{font-family:{FONT};fill:{c["muted"]};font-size:{size}px}}
+.k{{font-weight:600;fill:{c["ink"]};font-size:14px}}
+.i{{font-weight:600;fill:{c["on"]}}}
+.s{{paint-order:stroke;stroke:{c["page"]};stroke-width:4px;stroke-linejoin:round}}
+.c{{animation:on .5s ease-out backwards}}
+.p{{animation:sweep 5s linear backwards}}
+@keyframes on{{0%{{opacity:.35}}}}
+@keyframes sweep{{0%{{transform:translateX(-{width - left - 1}px)}}}}
+@media (prefers-reduced-motion:reduce){{.c,.p{{animation:none}}}}
+</style>
+{"".join(grid)}
+{"".join(out)}
+{head}
+</svg>
+"""
+
+
 def upstream_table(counts):
     rows = ["| Project | Merged | What I did |", "| :-- | --: | :-- |"]
     for label, repos, what in UPSTREAM:
@@ -157,8 +274,9 @@ def main():
     (ROOT / "assets").mkdir(exist_ok=True)
     for theme in THEMES:
         for narrow in (False, True):
-            name = f"wave-{theme}{'-narrow' if narrow else ''}.svg"
-            (ROOT / "assets" / name).write_text(draw(weeks, theme, narrow))
+            name = f"{theme}{'-narrow' if narrow else ''}.svg"
+            (ROOT / "assets" / f"wave-{name}").write_text(draw(weeks, theme, narrow))
+            (ROOT / "assets" / f"tracks-{name}").write_text(draw_tracks(weeks, theme, narrow))
     readme.write_text(page)
 
 
