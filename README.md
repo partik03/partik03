@@ -1,49 +1,37 @@
-<h1 align="center">Hi 👋, I'm PARTIK SINGH</h1>
-<h3 align="center">A passionate Full Stack Web Developer from India</h3>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/wave-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="./assets/wave-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/wave-dark.svg">
+  <img src="./assets/wave-light.svg" width="840" alt="Partik Singh. I work on AI agents, developer tools and multi-cloud libraries. Below, my GitHub contributions since 2022 drawn as a waveform.">
+</picture>
 
-<img align="right" alt="coding" src="https://user-images.githubusercontent.com/55389276/140866485-8fb1c876-9a8f-4d6a-98dc-08c4981eaf70.gif" height="270" width="450"></img>
+I studied at IIT (BHU) Varanasi, did Google Summer of Code (GSoC) twice, and interned in engineering at JPMorgan Chase. I'm currently learning Rust, [Pipecat](https://github.com/pipecat-ai/pipecat) and [LiveKit](https://github.com/livekit/livekit). The best place to reach me is [LinkedIn](https://www.linkedin.com/in/partik-singh-945a87227/).
 
-<p align="left"> <img src="https://komarev.com/ghpvc/?username=anurag0006&label=Profile%20views&color=0e75b6&style=flat" alt="anurag0006" /> </p>
+## Open source pull requests
 
-- 🌱 I’m currently learning **Rust, Pipecat and Livekit**
-- 💼 I have experience in **building tech products**
-- 📫 How to reach me: **partikbumrah13508@gmail.com**
-- ⚡ Fun fact: **I once coded a project entirely using only coffee as my fuel! ☕**
+<!-- upstream:start -->
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://www.linkedin.com/in/partik-singh-945a87227/" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="partik-singh" height="30" width="40" /></a>
-<!-- <a href="https://codeforces.com/profile/cyphergeek" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/codeforces.svg" alt="anurag.kamboj.mat21" height="30" width="40" /></a> -->
-</p>
+| Project | Merged | What I did |
+| :-- | --: | :-- |
+| [Lingo.dev](https://github.com/lingodotdev/lingo.dev) | [8](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Apartik03+repo%3Alingodotdev%2Flingo.dev&type=pullrequests) | XML, SRT, VTT and XLIFF file loaders for the CLI, plus its login and logout commands |
+| [NodeCloud](https://github.com/leopardslab/nodecloud) | [13](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Apartik03+repo%3Aleopardslab%2Fnodecloud&type=pullrequests) | Oracle and Linode providers, generated from their SDKs (GSoC 2023) |
+| [RustCloud](https://github.com/c2siorg/RustCloud) | [2](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Apartik03+repo%3Ac2siorg%2FRustCloud&type=pullrequests) | AWS and GCP packages (GSoC 2024) |
+| [Meshery](https://github.com/meshery/meshery) | [8](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Apartik03+repo%3Ameshery%2Fmeshery&type=pullrequests) | UI fixes across the settings, filters and applications pages |
+| [Novu](https://github.com/novuhq/novu-rust) | [2](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Apartik03+repo%3Anovuhq%2Fnovu-rust+repo%3Anovuhq%2Fgo-novu&type=pullrequests) | Execution API in the Rust SDK, tenants API in the Go SDK |
+| [KubeArmor](https://github.com/kubearmor/kubearmor-client) | [1](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Apartik03+repo%3Akubearmor%2Fkubearmor-client&type=pullrequests) | Fixed a panic in the CLI's probe command |
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left">
-<a href="https://aws.amazon.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="aws" width="40" height="40"/> </a>
-<a href="https://getbootstrap.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" alt="bootstrap" width="40" height="40"/> </a>
-  <a href="https://www.rust-lang.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rust/rust-original.svg" alt="bootstrap" width="40" height="40"/> </a>
-<a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a>
-<a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a>
-<a href="https://golang.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original-wordmark.svg" alt="go" width="40" height="40"/> </a>
-<a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a>
-<a href="https://expressjs.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg" alt="express" width="40" height="40"/> </a>
-<a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a>
-<a href="https://heroku.com" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/heroku/heroku-icon.svg" alt="heroku" width="40" height="40"/> </a>
-<a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a>
-<a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a>
-<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a>
-<a href="https://www.linux.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="linux" width="40" height="40"/> </a>
-<a href="https://www.mongodb.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="mongodb" width="40" height="40"/> </a>
-<a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a>
-<a href="https://nodejs.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="nodejs" width="40" height="40"/> </a>
-<a href="https://www.python.org" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="python" width="40" height="40"/> </a>
-<a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a>
-</p>
+<!-- upstream:end -->
 
-<h3 align="left">Most Used Languages:</h3>
-<p>
-<img align="left" src="https://github-readme-stats.vercel.app/api/top-langs?username=partik03&show_icons=true&locale=en&layout=compact&langs_count=10" alt="partik03" />
-</p>
+## Things I've built
 
-<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=partik03&show_icons=true&locale=en" alt="partik03" /></p>
+- **[flowtest](https://github.com/partik03/flowtest)**: a command-line tool for testing APIs, with the tests written in YAML. TypeScript.
+- **[gromo-realtime](https://github.com/partik03/gromo-realtime)**: an experiment in coaching sales agents during live Hindi phone calls, using Pipecat and Exotel. Python.
+- **[onco-assist](https://github.com/partik03/onco-assist)**: an n8n workflow that sorts hospital emails into reports, bills and prescriptions, and tracks medicine prices.
+- **[aieth](https://github.com/partik03/aieth)**: a 20-hour hackathon project for buying crypto over UPI, with escrow and a chat agent. Python and Solidity.
+- **[openlayer-rust](https://github.com/partik03/openlayer-rust)**: a Rust client for the Openlayer API.
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=partik03&" alt="partik03" /></p>
+## What I work with
+
+**Languages:** TypeScript, Python, Rust, Go, Solidity<br>
+**Backend and cloud:** Node.js, FastAPI, MongoDB, MySQL, AWS, GCP, Docker, Terraform<br>
+**Frontend:** React
