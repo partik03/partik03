@@ -43,6 +43,7 @@ My open and merged pull requests from the past year, updated daily:
 
 | Project | Pull request | Status |
 | :-- | :-- | :-- |
+| [react-email](https://github.com/resend/react-email) | [Keep the leading dash of vendor-prefixed styles](https://github.com/resend/react-email/pull/4030) | Open |
 | [WhisperLive](https://github.com/collabora/WhisperLive) | [Keep segments that repeat the previous text](https://github.com/collabora/WhisperLive/pull/604) | Open |
 | [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) | [Don't read a time inside a longer number](https://github.com/remsky/Kokoro-FastAPI/pull/636) | Open |
 | [RealtimeTTS](https://github.com/KoljaB/RealtimeTTS) | [Keep vowel signs in omniASR alignment text](https://github.com/KoljaB/RealtimeTTS/pull/423) | Open |
