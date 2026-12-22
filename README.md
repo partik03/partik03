@@ -52,6 +52,10 @@ My open and merged pull requests from the past year, updated daily:
 
 | Project | Pull request | Status |
 | :-- | :-- | :-- |
+| [assistant-ui](https://github.com/assistant-ui/assistant-ui) | [Keep Slack image fields within limits](https://github.com/assistant-ui/assistant-ui/pull/11563) | Open |
+| [assistant-ui](https://github.com/assistant-ui/assistant-ui) | [Drops Slack options over 150 characters](https://github.com/assistant-ui/assistant-ui/pull/11559) | Open |
+| [GitNexus](https://github.com/abhigyanpatwari/GitNexus) | [Resolve calls through a non-null asserted callee](https://github.com/abhigyanpatwari/GitNexus/pull/4745) | Open |
+| [assistant-ui](https://github.com/assistant-ui/assistant-ui) | [Round-trips prototype-named keys](https://github.com/assistant-ui/assistant-ui/pull/11553) | Merged |
 | [react-email](https://github.com/resend/react-email) | [Keep the leading dash of vendor-prefixed styles](https://github.com/resend/react-email/pull/4030) | Open |
 | [WhisperLive](https://github.com/collabora/WhisperLive) | [Keep segments that repeat the previous text](https://github.com/collabora/WhisperLive/pull/604) | Open |
 | [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) | [Don't read a time inside a longer number](https://github.com/remsky/Kokoro-FastAPI/pull/636) | Open |
