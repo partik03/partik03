@@ -7,7 +7,16 @@
 
 At work I build multi-agent systems that turn plain-English questions into database queries, plus the AWS and Terraform setup behind data pipelines. Before that I co-founded Textr AI, an SEO tool that merged to form [Grocliq](https://grocliq.com/), and studied computer science at IIT (BHU) Varanasi.
 
-I'm currently learning [Pipecat](https://github.com/pipecat-ai/pipecat) and [LiveKit](https://github.com/livekit/livekit). The best place to reach me is [LinkedIn](https://www.linkedin.com/in/partik-singh-945a87227/).
+I'm currently learning [Pipecat](https://github.com/pipecat-ai/pipecat) and [LiveKit](https://github.com/livekit/livekit). More about me is on [my website](https://partiksingh.vercel.app), and the best place to reach me is [LinkedIn](https://www.linkedin.com/in/partik-singh-945a87227/).
+
+## My last year on GitHub
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/grid-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="./assets/grid-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/grid-dark.svg">
+  <img src="./assets/grid-light.svg" width="840" alt="My GitHub contributions over the past year, one square per day in GitHub's greens, darker for busier days.">
+</picture>
 
 ## Where I've used what
 

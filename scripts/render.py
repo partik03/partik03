@@ -1,4 +1,4 @@
-"""Redraws the contribution waveform, the skill tracks, the merged PR counts and the recent PRs.
+"""Redraws the contribution waveform and grid, the skill tracks, the merged PR counts and the recent PRs.
 
 Standard library only. Needs GITHUB_TOKEN in the environment.
 Run it from anywhere: python3 scripts/render.py
@@ -66,6 +66,10 @@ THEMES = {
     "dark": {"ink": "#f0f6fc", "muted": "#9198a1", "idle": "#3d444d", "live": "#e8623f",
              "job": "#e8623f", "oss": "#3987e5", "own": "#199e70", "on": "#0d1117", "page": "#0d1117"},
 }
+# GitHub's own contribution greens, from no contributions to the busiest quarter.
+GREENS = {"light": ["#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"],
+          "dark": ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"]}
+LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -103,6 +107,17 @@ def weekly_contributions():
                     weeks[start] = weeks.get(start, 0) + day["contributionCount"]
         year -= 1
     return sorted(weeks.items())
+
+
+def daily_contributions():
+    """The contribution calendar of the past year: (total, weeks of (date, count, level) days)."""
+    query = """query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{
+      totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}}}}"""
+    calendar = api("/graphql", {"query": query, "variables": {"u": USER}})["data"]["user"][
+        "contributionsCollection"]["contributionCalendar"]
+    weeks = [[(dt.date.fromisoformat(d["date"]), d["contributionCount"], LEVELS.index(d["contributionLevel"]))
+              for d in week["contributionDays"]] for week in calendar["weeks"]]
+    return calendar["totalContributions"], weeks
 
 
 def merged_counts():
@@ -160,6 +175,60 @@ rect{{fill:{c["live"]};transform-box:fill-box;transform-origin:center;animation:
 {"".join(text)}
 <g>{"".join(shapes)}</g>
 {"".join(years)}{note}
+</svg>
+"""
+
+
+def draw_grid(calendar, theme, narrow):
+    total, weeks = calendar
+    if narrow:
+        weeks = weeks[-26:]
+        total = sum(count for week in weeks for _, count, _ in week)
+    greens, c = GREENS[theme], THEMES[theme]
+    width, left, top = (400, 30, 22) if narrow else (840, 32, 22)
+    pitch = (width - left) / len(weeks)
+    cell = pitch * .8
+    sweep, ripple = 1.6, 2.8
+    cells, months, seen = [], [], None
+    for col, week in enumerate(weeks):
+        x = left + col * pitch
+        for date, count, level in week:
+            y = top + ((date.weekday() + 1) % 7) * pitch
+            delay = f"{col * sweep / len(weeks):.2f}s"
+            if level:
+                delay += f",{sweep + .6 + col * ripple / len(weeks):.2f}s"
+            cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.5" '
+                         f'class="{"g" if level else "e"}" fill="{greens[level]}" style="animation-delay:{delay}"/>')
+        first = week[0][0]
+        if first.month != seen and col < len(weeks) - 2:
+            if seen is not None or first.day <= 7:
+                if not months or x - months[-1][0] > 3 * pitch:
+                    months.append((x, first.strftime("%b")))
+            seen = first.month
+    labels = [f'<text x="{x:.1f}" y="{top - 8}" class="s">{m}</text>' for x, m in months]
+    labels += [f'<text x="0" y="{top + row * pitch + cell - 1.5:.1f}" class="s">{day}</text>'
+               for row, day in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
+    bottom = top + 7 * pitch + 22
+    span = "the last 26 weeks" if narrow else "the last year"
+    labels.append(f'<text x="{left}" y="{bottom}" class="s">{total:,} contributions in {span}</text>')
+    legend_x = width - 5 * 14 - 34
+    labels.append(f'<text x="{legend_x - 6}" y="{bottom}" class="s" text-anchor="end">Less</text>')
+    labels += [f'<rect x="{legend_x + i * 14}" y="{bottom - 10}" width="11" height="11" rx="2.5" fill="{g}"/>'
+               for i, g in enumerate(greens)]
+    labels.append(f'<text x="{legend_x + 5 * 14 + 2}" y="{bottom}" class="s">More</text>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {bottom + 6}" width="{width}" height="{bottom + 6}" role="img">
+<title>{total:,} GitHub contributions in {span}, one square per day, darker green for busier days.</title>
+<style>
+text{{font-family:{FONT};fill:{c["muted"]};font-size:12px}}
+rect.e,rect.g{{transform-box:fill-box;transform-origin:center}}
+rect.e{{animation:in .4s ease-out backwards}}
+rect.g{{animation:in .4s ease-out backwards,ripple 7s ease-in-out infinite}}
+@keyframes in{{0%{{transform:scale(0)}}}}
+@keyframes ripple{{0%,12%,100%{{transform:scale(1)}}6%{{transform:scale(1.3)}}}}
+@media (prefers-reduced-motion:reduce){{rect.e,rect.g{{animation:none}}}}
+</style>
+{"".join(cells)}
+{"".join(labels)}
 </svg>
 """
 
@@ -296,7 +365,7 @@ def fill(page, name, table):
 
 def main():
     # Fetch everything first, so a failed request leaves the current page untouched.
-    weeks, counts, prs = weekly_contributions(), merged_counts(), recent_prs()
+    weeks, calendar, counts, prs = weekly_contributions(), daily_contributions(), merged_counts(), recent_prs()
     readme = ROOT / "README.md"
     page = fill(readme.read_text(), "upstream", upstream_table(counts))
     page = fill(page, "recent", recent_table(prs))
@@ -306,6 +375,7 @@ def main():
             name = f"{theme}{'-narrow' if narrow else ''}.svg"
             (ROOT / "assets" / f"wave-{name}").write_text(draw(weeks, theme, narrow))
             (ROOT / "assets" / f"tracks-{name}").write_text(draw_tracks(weeks, theme, narrow))
+            (ROOT / "assets" / f"grid-{name}").write_text(draw_grid(calendar, theme, narrow))
     readme.write_text(page)
 
 
