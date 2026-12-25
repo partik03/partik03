@@ -56,7 +56,7 @@ My open and merged pull requests from the past year, updated daily:
 | [assistant-ui](https://github.com/assistant-ui/assistant-ui) | [Drops Slack options over 150 characters](https://github.com/assistant-ui/assistant-ui/pull/11559) | Merged |
 | [assistant-ui](https://github.com/assistant-ui/assistant-ui) | [Round-trips prototype-named keys](https://github.com/assistant-ui/assistant-ui/pull/11553) | Merged |
 | [react-email](https://github.com/resend/react-email) | [Keep the leading dash of vendor-prefixed styles](https://github.com/resend/react-email/pull/4030) | Open |
-| [WhisperLive](https://github.com/collabora/WhisperLive) | [Keep segments that repeat the previous text](https://github.com/collabora/WhisperLive/pull/604) | Open |
+| [WhisperLive](https://github.com/collabora/WhisperLive) | [Keep segments that repeat the previous text](https://github.com/collabora/WhisperLive/pull/604) | Merged |
 | [Kokoro-FastAPI](https://github.com/remsky/Kokoro-FastAPI) | [Don't read a time inside a longer number](https://github.com/remsky/Kokoro-FastAPI/pull/636) | Open |
 | [RealtimeTTS](https://github.com/KoljaB/RealtimeTTS) | [Keep vowel signs in omniASR alignment text](https://github.com/KoljaB/RealtimeTTS/pull/423) | Open |
 | [pipecat](https://github.com/pipecat-ai/pipecat) | [Keep pronunciations out of longer words joined by a vowel sign](https://github.com/pipecat-ai/pipecat/pull/7573) | Open |
